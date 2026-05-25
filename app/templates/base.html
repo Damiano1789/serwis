@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | MyService</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">🚀 MyService</div>
+    <ul class="nav-links">
+        <!-- Nawigacja generuje się automatycznie z PAGES w main.py -->
+        {% for page in nav_pages %}
+        <li>
+            <a href="{{ page.url }}"
+               class="{{ 'active' if request.endpoint == page.endpoint else '' }}">
+                {{ page.name }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+</nav>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>MyService © 2024</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
